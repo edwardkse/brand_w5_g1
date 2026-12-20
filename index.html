@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Personal Branding Challenge</title>
+<style>
+:root{--ink:#172033;--muted:#657087;--paper:#f5f7fb;--card:#fff;--line:#e3e8f1;--accent:#5b5ce2;--accent2:#16a6a1;--soft:#eeefff;--shadow:0 12px 32px rgba(28,39,70,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#171d3b,#4546a7 65%,#138f91);color:white;padding:48px 22px 42px}
+.wrap{max-width:1000px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:.76rem;font-weight:800;opacity:.8}
+h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.05;margin:12px 0;max-width:760px;letter-spacing:-.04em}
+header p{max-width:720px;color:#e7e9ff;margin:14px 0 0;font-size:1.08rem}
+main{max-width:1000px;margin:-18px auto 60px;padding:0 18px}
+.topbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);padding:14px 18px;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.progress-area{flex:1;min-width:220px}.progress-label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted);font-weight:650}
+.track{height:8px;background:#eceef5;border-radius:20px;overflow:hidden;margin-top:7px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+button{font:inherit;cursor:pointer;border:0}.btn{padding:10px 15px;border-radius:10px;font-weight:750;background:var(--soft);color:var(--accent)}.btn:hover{filter:brightness(.97)}.btn.primary{background:var(--accent);color:#fff}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;margin-top:22px}
+nav{align-self:start;position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+nav .nav-title{font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;padding:8px 10px}
+nav a{display:block;text-decoration:none;color:#4d5870;padding:10px;border-radius:9px;font-weight:700;font-size:.93rem;margin:2px 0}
+nav a:hover,nav a.active{background:var(--soft);color:var(--accent)}
+.content{min-width:0}.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:clamp(20px,4vw,34px);margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:18px}
+.panel h2{font-size:1.55rem;letter-spacing:-.025em;margin:0 0 8px}.panel h3{font-size:1.08rem;margin:22px 0 8px}
+.kicker{color:var(--accent);font-weight:850;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+.lead{color:var(--muted);margin-top:0}.callout{background:#f0f2ff;border-left:4px solid var(--accent);padding:14px 16px;border-radius:9px;margin:18px 0}
+.task{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}
+.task input,.checkrow input{width:18px;height:18px;margin-top:4px;accent-color:var(--accent);flex:none}
+.task strong{display:block}.hint{color:var(--muted);font-size:.92rem}
+ol,ul{padding-left:1.35rem}li{padding:3px 0}
+.prompt{background:#f8f9fc;border:1px solid var(--line);padding:14px;border-radius:11px;margin:10px 0}
+.prompt label{display:block;font-weight:750;margin-bottom:6px}.prompt input,.prompt textarea,.prompt select{width:100%;border:1px solid #d8deea;border-radius:8px;padding:10px 11px;font:inherit;background:white;color:var(--ink)}
+.prompt textarea{min-height:76px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tag{display:inline-block;background:#e9f8f6;color:#087b77;border-radius:30px;padding:4px 10px;font-size:.76rem;font-weight:800}
+.video-spec{display:flex;gap:12px;align-items:center;background:#f8f9fc;border:1px solid var(--line);padding:13px;border-radius:12px;margin:14px 0}
+.video-spec b{font-size:1.25rem;color:var(--accent);white-space:nowrap}
+details{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:12px 0}summary{cursor:pointer;font-weight:800}
+.checklist{display:grid;gap:9px}.checkrow{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#f8f9fc;border-radius:9px}
+.final-question{background:linear-gradient(120deg,#20264b,#4d4fc0);color:white;padding:23px;border-radius:14px;margin-top:18px}.final-question strong{font-size:1.25rem;display:block;line-height:1.35}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-size:.86rem;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow-x:auto;gap:4px}nav .nav-title{display:none}nav a{white-space:nowrap}.two{grid-template-columns:1fr}}
+@media print{body{background:white}header{padding:25px;background:#28306d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{margin:15px auto}.layout{display:block}nav,.topbar,.actions{display:none}.panel{box-shadow:none;break-inside:avoid}.prompt input,.prompt textarea{border:0;border-bottom:1px solid #aaa}.panel{border:1px solid #bbb}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>The Personal Branding Challenge</h1>
+  <p><b>From Student to Influencer.</b> Build a personal brand that people want to follow and brands want to work with.</p>
+ </div>
+</header>
+<main>
+ <div class="topbar"><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
+ <div class="layout">
+  <nav aria-label="Section navigation">
+   <div class="nav-title">Jump to a section</div>
+   <a class="active" href="#mission">Your mission</a>
+   <a href="#task1">1. Personal brand</a>
+   <a href="#task2">2. Introduction video</a>
+  </nav>
+  <div class="content">
+   <section class="panel" id="mission">
+    <h2>Your mission</h2>
+    <p>Imagine that you are launching yourself as a new social media influencer. Your goal is to build a distinctive personal brand, attract a specific audience, and create content that could eventually attract potential brand collaborations.</p>
+    <p>Your challenge is to convince people why they should follow you and why brands should consider working with you.</p>
+    <div class="callout"><b>You are not just creating social media content.</b> You are building a brand around YOU.</div>
+   </section>
+
+   <section class="panel" id="task1">
+    <h2>Define your personal brand</h2>
+    <p class="lead">Before creating content, establish what your personal brand stands for. Complete the prompts below to shape your brand profile.</p>
+    <div class="prompt"><label for="identity">1. Brand identity</label><textarea id="identity" placeholder="What are your interests, passions, skills and areas of expertise?"></textarea></div>
+    <div class="two">
+     <div class="prompt"><label for="niche">2. Your brand niche</label><input id="niche" placeholder="e.g. fashion, gaming, food, travel"></div>
+     <div class="prompt"><label for="audience">3. Your target audience</label><input id="audience" placeholder="Who would be interested in following you?"></div>
+    </div>
+    <div class="prompt"><label for="uvp">4. Your Unique Value Proposition (UVP)</label><textarea id="uvp" placeholder="What makes you different from other influencers in the same niche?"></textarea></div>
+    <div class="two">
+     <div class="prompt"><label for="personality">5. Your brand personality</label><input id="personality" placeholder="e.g. funny, trustworthy, adventurous"></div>
+     <div class="prompt"><label for="values">Your brand values</label><input id="values" placeholder="What do you stand for?"></div>
+    </div>
+    <div class="prompt"><label for="positioning">6. Your brand positioning statement</label><textarea id="positioning" placeholder="I want to be known as the ______ influencer who helps / inspires / entertains ______ by ______."></textarea></div>
+    <div class="callout"><b>Think strategically:</b> Why should someone follow you instead of another influencer in the same niche?</div>
+   </section>
+
+   <section class="panel" id="task2">
+    <h2>Introduce yourself to the world</h2>
+    <p>Create <b>ONE personal introduction video</b> that introduces your brand to potential followers.</p>
+    <div class="video-spec"><b>60 sec</b><span>Video length · Be authentic, clear and memorable.</span></div>
+    <h3>Your video must communicate:</h3>
+    <div class="task"><input type="checkbox"><div><strong>Who are you?</strong><span class="hint">Introduce yourself and your chosen niche.</span></div></div>
+    <div class="task"><input type="checkbox"><div><strong>What do you stand for?</strong><span class="hint">Communicate your values, beliefs and mission.</span></div></div>
+    <div class="task"><input type="checkbox"><div><strong>What makes you different?</strong><span class="hint">Highlight your unique value proposition.</span></div></div>
+    <div class="task"><input type="checkbox"><div><strong>Why should people follow you?</strong><span class="hint">Explain the value you bring to your audience.</span></div></div>
+    <div class="task"><input type="checkbox"><div><strong>What's your message?</strong><span class="hint">End with a memorable statement or call to action.</span></div></div>
+    <details><summary>Creative tips — make your introduction stand out</summary><ul><li>Use storytelling or a short personal story.</li><li>Experiment with humour, voiceovers and visual transitions.</li><li>Show your personality rather than simply reading a script.</li><li>Make the opening few seconds interesting enough to hold attention.</li></ul></details>
+    <p class="hint"><span class="tag">Deliverable</span> One personal introduction video, 30–60 seconds.</p>
+   </section>
+
+
+
+
+
+
+  </div>
+ </div>
+ <footer>Brand Management · Personal Branding Challenge</footer>
+</main>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll',()=>{let current=sections[0];sections.forEach(s=>{if(s&&s.getBoundingClientRect().top<160)current=s});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id))});
+</script>
+</body>
+</html>
